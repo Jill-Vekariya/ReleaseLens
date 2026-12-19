@@ -55,9 +55,7 @@ class TelemetryRegistry:
     _hist_sums: dict[str, float] = field(
         default_factory=lambda: defaultdict(float), init=False, repr=False
     )
-    _hist_buckets: dict[str, dict[float, int]] = field(
-        default_factory=dict, init=False, repr=False
-    )
+    _hist_buckets: dict[str, dict[float, int]] = field(default_factory=dict, init=False, repr=False)
     _hist_min: dict[str, float] = field(default_factory=dict, init=False, repr=False)
     _hist_max: dict[str, float] = field(default_factory=dict, init=False, repr=False)
 
