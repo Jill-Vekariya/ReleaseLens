@@ -71,10 +71,9 @@ def test_cli_audit_exit_codes(tmp_path: Path, capsys: object) -> None:
 
     exit_ok = main([str(base_file), str(target_file)])
     assert exit_ok == 0
+    captured = capsys.readouterr()  # type: ignore[attr-defined]
+    payload = json.loads(captured.out)
+    assert payload["semantic_changes"] == 1
 
     exit_fail = main([str(base_file), str(target_file), "--fail-on-semantic"])
     assert exit_fail == 2
-
-    captured = capsys.readouterr()  # type: ignore[attr-defined]
-    payload = json.loads(captured.out.strip().splitlines()[0])
-    assert payload["semantic_changes"] == 1
